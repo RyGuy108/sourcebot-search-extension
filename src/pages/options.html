@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sourcebot extension settings</title>
+  <link rel="stylesheet" href="../lib/results.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="sbx-root">
+  <main>
+    <h1>Sourcebot extension</h1>
+    <form id="form">
+      <label for="instance">Sourcebot URL</label>
+      <input id="instance" class="sbx-input" placeholder="https://sourcebot.yourcompany.com" spellcheck="false" autocomplete="off">
+      <p class="hint">Your own deployment, or <code>https://app.sourcebot.dev</code> for the public demo.</p>
+
+      <label for="key">API key <span class="optional">(optional)</span></label>
+      <input id="key" class="sbx-input" type="password" autocomplete="off" spellcheck="false">
+      <p class="hint">Needed when your Sourcebot requires sign-in. Make one in Sourcebot under Settings → API Keys.
+        It is kept in this browser and only sent to the URL above.</p>
+
+      <div class="row">
+        <button type="submit" id="save">Save and test</button>
+        <span id="status" class="sbx-status"></span>
+      </div>
+    </form>
+
+    <h2>How to use it</h2>
+    <ul>
+      <li>Select text on any page, right-click, and choose <b>Search in Sourcebot</b> or <b>Find where it is defined</b>.</li>
+      <li>On GitHub, press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to search your other repos without leaving the page.</li>
+      <li>Type <kbd>sb</kbd>, a space, and a query in the address bar.</li>
+      <li>Click the toolbar icon for a quick search, limited to the repo you are viewing if you like.</li>
+    </ul>
+  </main>
+  <script src="../lib/query.js"></script>
+  <script src="../lib/api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

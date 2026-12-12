@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Sourcebot Search (unofficial)",
+  "version": "0.1.0",
+  "description": "Search your Sourcebot from anywhere: right-click selected code, the address bar, or a panel on GitHub.",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage", "contextMenus", "activeTab"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_popup": "src/pages/popup.html", "default_icon": { "16": "icons/16.png", "48": "icons/48.png" } },
+  "options_page": "src/pages/options.html",
+  "omnibox": { "keyword": "sb" },
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Open the Sourcebot panel on GitHub"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["src/lib/query.js", "src/lib/api.js", "src/lib/render.js", "src/lib/client.js", "src/content/github-panel.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["src/lib/results.css"], "matches": ["https://github.com/*"] }
+  ]
+}

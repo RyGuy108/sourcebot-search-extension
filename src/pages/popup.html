@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../lib/results.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="sbx-root">
+  <form id="form" class="sbx-bar">
+    <input id="q" class="sbx-input" placeholder="Search code, e.g. useState lang:TypeScript" autocomplete="off" spellcheck="false">
+    <label id="scope-wrap" class="sbx-scope" hidden><input id="scoped" type="checkbox" checked> <span id="scope-name">this repo</span></label>
+  </form>
+  <p id="status" class="sbx-status"></p>
+  <div id="results" class="sbx-results"></div>
+  <p class="sbx-foot"><a id="settings" href="#" class="sbx-more">Settings</a></p>
+  <script src="../lib/query.js"></script>
+  <script src="../lib/api.js"></script>
+  <script src="../lib/render.js"></script>
+  <script src="../lib/client.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
