@@ -5,6 +5,39 @@ Point it at your Sourcebot instance (or the public demo) and search all your ind
 
 Not affiliated with Sourcebot. It only uses Sourcebot's public search API (`POST /api/search`).
 
+## Screenshots
+
+These were taken in headless Chromium with this folder loaded as an unpacked extension. No live Sourcebot was reachable from that machine, so the results view (second image) is the real popup page fed the sample result from `tests/render.test.js`.
+
+![Settings page that the extension opens on install](docs/images/options.png)
+
+1. **Sourcebot URL:** defaults to the public demo; what you type is cleaned up into an http(s) URL before it is saved.
+2. **API key:** optional, stored in `chrome.storage.local` and sent only to the URL above.
+3. **Save and test:** asks for access to that one host, then runs a one-match search to check the connection.
+4. **How to use it:** the four ways in: right-click, the GitHub panel, `sb` in the address bar, and the toolbar popup.
+
+![Toolbar popup showing a result list with a highlighted match](docs/images/popup-results.png)
+
+1. **Repo scope:** on a GitHub tab the popup offers `acme/web only`, which puts `repo:^github\.com/acme/web$` in front of the query.
+2. **File header:** repo name and path, linked to the file in Sourcebot.
+3. **Matched line:** the hit is highlighted and the line number links to that line on the code host. The `<img ...>` in the code is shown as text, not run as HTML.
+4. **Footer:** match and file counts (`+` when the search was not exhaustive) and a link to the full search in Sourcebot.
+
+![Toolbar popup showing a permission error](docs/images/popup-permission.png)
+
+1. **Query:** typed into the popup of the loaded extension before any host access was granted.
+2. **Error with a next step:** the service worker does not send the request, and the popup says to allow the host in Settings.
+
+![Terminal output of the test suite](docs/images/tests.png)
+
+1. **Scoping:** a content script can only scope a search to the GitHub page it runs on.
+2. **Host permission:** no request goes out until the user has allowed the Sourcebot host.
+3. **API key:** only the service worker and the settings page read the key.
+4. **Rendering:** code from the server is rendered as text, never parsed as HTML.
+5. **Result:** all 26 tests pass.
+
+To reproduce the test run: `npm install && node --test --test-reporter=spec tests/*.test.js`.
+
 ## What it does
 
 - **Right-click any selection** → *Search in Sourcebot*, or *Find where it is defined* (a `sym:` search).
